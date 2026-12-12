@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit Huellitas | Rescate y adopción animal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <span class="marca">🐾 Huellitas</span>
+      <nav class="menu" aria-label="Componentes">
+        <a href="#botones">Botones</a>
+        <a href="#tarjetas">Tarjetas</a>
+        <a href="#estados">Estados</a>
+        <a href="#formulario">Formulario</a>
+        <a href="#tabla">Tabla</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="contenedor">
+        <h1>UI Kit de rescate y adopción animal</h1>
+        <p>Componentes en CSS3 puro para un sistema de refugio.</p>
+        <div class="grupo">
+          <a class="btn btn-primario" href="#tarjetas">Quiero adoptar</a>
+          <a class="btn btn-secundario" href="#formulario">Reportar un rescate</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="botones" class="seccion contenedor">
+      <h2>Botones</h2>
+      <div class="grupo">
+        <button class="btn btn-primario" type="button">Primario</button>
+        <button class="btn btn-secundario" type="button">Secundario</button>
+        <button class="btn btn-borde" type="button">Con borde</button>
+        <button class="btn btn-peligro" type="button">Peligro</button>
+        <button class="btn btn-primario" type="button" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <section id="tarjetas" class="seccion contenedor">
+      <h2>Tarjetas de animales</h2>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-foto" role="img" aria-label="Perro">🐶</div>
+          <span class="etiqueta etiqueta-exito">Disponible</span>
+          <div class="tarjeta-cuerpo">
+            <h3>Canela</h3>
+            <p>Perra mestiza, 2 años. Juguetona y sociable.</p>
+            <a class="btn btn-primario" href="#formulario">Adoptar</a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <div class="tarjeta-foto" role="img" aria-label="Gato">🐱</div>
+          <span class="etiqueta etiqueta-advertencia">En proceso</span>
+          <div class="tarjeta-cuerpo">
+            <h3>Michi</h3>
+            <p>Gato de 8 meses. Tranquilo y cariñoso.</p>
+            <a class="btn btn-borde" href="#formulario">Ver ficha</a>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <div class="tarjeta-foto" role="img" aria-label="Conejo">🐰</div>
+          <span class="etiqueta etiqueta-error">En tratamiento</span>
+          <div class="tarjeta-cuerpo">
+            <h3>Copito</h3>
+            <p>Conejo rescatado. Recibe cuidado veterinario.</p>
+            <a class="btn btn-borde" href="#formulario">Apadrinar</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="estados" class="seccion contenedor">
+      <h2>Etiquetas y alertas</h2>
+      <h3>Urgencia del caso</h3>
+      <div class="grupo">
+        <span class="etiqueta etiqueta-error">Urgencia alta</span>
+        <span class="etiqueta etiqueta-advertencia">Urgencia media</span>
+        <span class="etiqueta etiqueta-exito">Urgencia baja</span>
+      </div>
+      <h3>Estado del animal</h3>
+      <div class="grupo">
+        <span class="etiqueta etiqueta-exito">Disponible</span>
+        <span class="etiqueta etiqueta-advertencia">En proceso</span>
+        <span class="etiqueta etiqueta-error">En tratamiento</span>
+      </div>
+      <p class="alerta alerta-exito">Solicitud enviada correctamente.</p>
+      <p class="alerta alerta-advertencia">Falta adjuntar la foto del animal.</p>
+      <p class="alerta alerta-error">Caso urgente: requiere atención veterinaria.</p>
+    </section>
+
+    <section id="formulario" class="seccion contenedor">
+      <h2>Formulario de reporte</h2>
+      <!-- Demostración: valida los campos, no guarda datos -->
+      <form class="formulario" action="#">
+        <div class="campo">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" type="text" placeholder="Ej. Ana López" required>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" type="tel" placeholder="Ej. 0991234567" required>
+        </div>
+        <div class="campo">
+          <label for="especie">Especie</label>
+          <select id="especie" required>
+            <option value="">Seleccione</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha del rescate</label>
+          <input id="fecha" type="date" required>
+        </div>
+        <div class="campo campo-completo">
+          <label for="detalle">Descripción</label>
+          <textarea id="detalle" rows="4" placeholder="Lugar y estado del animal"></textarea>
+        </div>
+        <div class="grupo campo-completo">
+          <button class="btn btn-primario" type="submit">Enviar reporte</button>
+          <button class="btn btn-borde" type="reset">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tabla" class="seccion contenedor">
+      <h2>Tabla de rescates</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr><th scope="col">Animal</th><th scope="col">Especie</th><th scope="col">Ingreso</th><th scope="col">Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Canela</td><td>Perro</td><td>02/11/2026</td><td><span class="etiqueta etiqueta-exito">Disponible</span></td></tr>
+            <tr><td>Michi</td><td>Gato</td><td>18/11/2026</td><td><span class="etiqueta etiqueta-advertencia">En proceso</span></td></tr>
+            <tr><td>Copito</td><td>Conejo</td><td>05/12/2026</td><td><span class="etiqueta etiqueta-error">En tratamiento</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Huellitas · Actividad 5 · Juan Daniel Santos Ponce</p>
+    </div>
+  </footer>
+</body>
+</html>
