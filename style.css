@@ -1,0 +1,275 @@
+/* UI Kit "Huellitas": rescate y adopción animal
+   Autor: Juan Daniel Santos Ponce */
+
+/* 1. Variables */
+:root {
+  --fuente-base: "Segoe UI", Tahoma, sans-serif;
+  --color-primario: #5b3a8e;
+  --color-primario-oscuro: #422a69;
+  --color-secundario: #ffb347;
+  --color-exito: #1e6b45;
+  --color-advertencia: #7a5200;
+  --color-error: #a3263a;
+  --color-fondo: #faf7fc;
+  --color-superficie: #ffffff;
+  --color-texto: #2b2533;
+  --color-borde: #ddd3e8;
+  --radio: 14px;
+  --espacio: 16px;
+  --sombra: 0 6px 18px rgba(66, 42, 105, 0.12);
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  line-height: 1.6;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+.contenedor {
+  width: 92%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.seccion { padding: 32px 0 8px; }
+
+/* Selector de hijo directo */
+.seccion > h2 {
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--color-secundario);
+}
+
+/* 3. Cabecera y menú */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(to right, var(--color-primario-oscuro), var(--color-primario));
+  color: #fff;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio);
+  padding: 14px 0;
+}
+
+.marca { font-size: 1.3rem; font-weight: 700; }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--radio);
+}
+
+.menu a:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* 4. Portada */
+.portada {
+  padding: 48px 0;
+  text-align: center;
+  background: radial-gradient(circle at top, #efe4ff, var(--color-fondo));
+}
+
+.portada h1 {
+  font-size: 2.3rem;
+  color: var(--color-primario-oscuro);
+}
+
+/* 5. Botones */
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--espacio);
+}
+
+.portada .grupo { justify-content: center; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+.btn:active { transform: translateY(0); }
+
+.btn-primario { background: var(--color-primario); color: #fff; }
+.btn-secundario { background: var(--color-secundario); color: var(--color-texto); }
+.btn-borde { border-color: var(--color-primario); color: var(--color-primario); background: transparent; }
+.btn-peligro { background: var(--color-error); color: #fff; }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+a:focus, .btn:focus {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 2px;
+}
+
+/* 6. Tarjetas */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-foto {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  background: linear-gradient(135deg, #e9dcff, #ffe3bd);
+}
+
+.tarjeta-cuerpo { padding: var(--espacio); }
+
+.tarjeta .etiqueta {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* 7. Etiquetas de estado */
+.etiqueta {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.etiqueta-exito { background: #dff3e8; color: var(--color-exito); }
+.etiqueta-advertencia { background: #ffefcc; color: var(--color-advertencia); }
+.etiqueta-error { background: #fde3e7; color: var(--color-error); }
+
+/* 8. Alertas */
+.alerta {
+  padding: 12px var(--espacio);
+  margin-bottom: 12px;
+  border-left: 6px solid;
+  border-radius: 8px;
+}
+
+.alerta-exito { background: #dff3e8; border-color: var(--color-exito); }
+.alerta-advertencia { background: #ffefcc; border-color: var(--color-advertencia); }
+.alerta-error { background: #fde3e7; border-color: var(--color-error); }
+
+/* 9. Formularios */
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio);
+  padding: 24px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.campo label { display: block; margin-bottom: 4px; font-weight: 600; }
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #a99bbd;
+  border-radius: 8px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 1px;
+  box-shadow: 0 0 10px rgba(91, 58, 142, 0.45);
+}
+
+/* Selector de atributo: resalta los campos obligatorios */
+.campo input[required],
+.campo select[required] {
+  border-left: 4px solid var(--color-secundario);
+}
+
+/* Selector de hermano adyacente */
+.alerta + .alerta { margin-top: -4px; }
+
+.campo-completo { grid-column: 1 / -1; }
+.formulario .grupo { margin-bottom: 0; }
+
+/* 10. Tablas */
+.tabla-contenedor { overflow-x: auto; }
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
+}
+
+.tabla th,
+.tabla td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla th { background: var(--color-primario); color: #fff; }
+.tabla tbody tr:nth-child(even) { background: #f4eefb; }
+.tabla tbody tr:hover { background: #ffefd6; }
+
+/* 11. Pie de página */
+.pie {
+  margin-top: 40px;
+  padding: 24px 0;
+  text-align: center;
+  background: var(--color-primario-oscuro);
+  color: #fff;
+}
+
+.pie p { margin: 0; }
+
+/* 12. Diseño adaptable */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 130px; }
+  .barra { flex-direction: column; gap: 8px; }
+  .menu { justify-content: center; }
+  .portada h1 { font-size: 1.7rem; }
+  .formulario { grid-template-columns: 1fr; padding: var(--espacio); }
+}
