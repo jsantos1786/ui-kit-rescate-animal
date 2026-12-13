@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rescates | Huellitas</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body class="pagina">
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <span class="marca">🐾 Huellitas</span>
+      <nav class="menu" aria-label="Principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="reportar.html">Reportar</a>
+        <a href="rescates.html" aria-current="page">Rescates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+      <h1 class="titulo-pagina">Rescates</h1>
+      <p class="subtitulo">Listado de animales ingresados al refugio.</p>
+
+      <form class="filtros" action="#" aria-label="Filtros">
+        <div class="campo">
+          <label for="f-especie">Especie</label>
+          <select id="f-especie">
+            <option>Todas</option><option>Perro</option><option>Gato</option><option>Conejo</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-urgencia">Urgencia</label>
+          <select id="f-urgencia">
+            <option>Todas</option><option>Alta</option><option>Media</option><option>Baja</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primario">Filtrar</button>
+      </form>
+
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr><th>Animal</th><th>Especie</th><th>Ingreso</th><th>Urgencia</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Animal">Canela</td><td data-label="Especie">Perro</td><td data-label="Ingreso">02/11/2026</td><td data-label="Urgencia"><span class="etiqueta etiqueta-exito">Baja</span></td><td data-label="Estado">Disponible</td></tr>
+            <tr><td data-label="Animal">Michi</td><td data-label="Especie">Gato</td><td data-label="Ingreso">18/11/2026</td><td data-label="Urgencia"><span class="etiqueta etiqueta-advertencia">Media</span></td><td data-label="Estado">En proceso</td></tr>
+            <tr><td data-label="Animal">Copito</td><td data-label="Especie">Conejo</td><td data-label="Ingreso">05/12/2026</td><td data-label="Urgencia"><span class="etiqueta etiqueta-error">Alta</span></td><td data-label="Estado">En tratamiento</td></tr>
+            <tr><td data-label="Animal">Rocky</td><td data-label="Especie">Perro</td><td data-label="Ingreso">08/12/2026</td><td data-label="Urgencia"><span class="etiqueta etiqueta-error">Alta</span></td><td data-label="Estado">En tratamiento</td></tr>
+            <tr><td data-label="Animal">Luna</td><td data-label="Especie">Gato</td><td data-label="Ingreso">10/12/2026</td><td data-label="Urgencia"><span class="etiqueta etiqueta-advertencia">Media</span></td><td data-label="Estado">En evaluación</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">Huellitas · Actividad 6 · Juan Daniel Santos Ponce</div>
+  </footer>
+</body>
+</html>
