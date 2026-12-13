@@ -1,0 +1,65 @@
+/* Layout adaptable: Actividad 6 (Flexbox, Grid y Media Queries)
+   Autor: Juan Daniel Santos Ponce
+   Se carga DESPUÉS de style.css y solo agrega la distribución de la página. */
+
+/* 1. Estructura general */
+.pagina { display: flex; flex-direction: column; min-height: 100vh; }
+.pagina main { flex: 1; padding: 24px 0 40px; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.menu { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; font-weight: 700; }
+.titulo-pagina { margin: 0 0 4px; }
+.subtitulo { margin: 0 0 24px; opacity: 0.85; }
+
+/* 2. Dashboard: resumen con Grid */
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.dato {
+  background: var(--color-superficie, #fff);
+  border: 1px solid var(--color-borde, #ddd);
+  border-radius: var(--radio, 14px);
+  box-shadow: var(--sombra, 0 4px 12px rgba(0,0,0,.1));
+  padding: 16px 18px;
+}
+.dato strong { display: block; font-size: 2rem; line-height: 1.1; color: var(--color-primario); }
+.dato span { font-size: 0.95rem; }
+.dato-urgente strong { color: var(--color-error); }
+
+/* 3. Bloques de dos columnas con Grid */
+.dos-columnas { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.lateral { display: flex; flex-direction: column; gap: 14px; }
+
+/* 4. Filtros con Flexbox */
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
+.filtros .campo { flex: 1 1 180px; }
+
+/* 5. Formulario en dos columnas */
+.formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.formulario .campo-completo { grid-column: 1 / -1; }
+.formulario .grupo { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* 6. Tabla */
+.tabla-contenedor { width: 100%; }
+.tabla { width: 100%; }
+
+/* 7. Tablet: hasta 900px */
+@media (max-width: 900px) {
+  .resumen { grid-template-columns: repeat(2, 1fr); }
+  .dos-columnas { grid-template-columns: 1fr; }
+}
+
+/* 8. Móvil: hasta 700px */
+@media (max-width: 700px) {
+  .barra { flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 10px; }
+  .menu { flex-direction: column; width: 100%; gap: 0; }
+  .menu a { display: block; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .resumen { grid-template-columns: 1fr; }
+  .formulario { grid-template-columns: 1fr; }
+  .formulario .btn, .filtros .btn { width: 100%; }
+
+  /* La tabla se convierte en tarjetas: sin desplazamiento horizontal */
+  .tabla thead { position: absolute; left: -9999px; }
+  .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+  .tabla tr { margin-bottom: 14px; border: 1px solid var(--color-borde, #ddd); border-radius: var(--radio, 14px); padding: 6px 0; background: var(--color-superficie, #fff); }
+  .tabla td { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border: 0; text-align: right; }
+  .tabla td::before { content: attr(data-label); font-weight: 700; text-align: left; color: var(--color-primario); }
+}

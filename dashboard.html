@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Huellitas</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body class="pagina">
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <span class="marca">🐾 Huellitas</span>
+      <nav class="menu" aria-label="Principal">
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="reportar.html">Reportar</a>
+        <a href="rescates.html">Rescates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="contenedor">
+      <h1 class="titulo-pagina">Dashboard</h1>
+      <p class="subtitulo">Resumen del refugio al día de hoy.</p>
+
+      <section class="resumen" aria-label="Resumen">
+        <div class="dato"><strong>12</strong><span>Casos activos</span></div>
+        <div class="dato dato-urgente"><strong>3</strong><span>Casos urgentes</span></div>
+        <div class="dato"><strong>5</strong><span>Animales disponibles</span></div>
+        <div class="dato"><strong>4</strong><span>Adopciones del mes</span></div>
+      </section>
+
+      <div class="dos-columnas">
+        <section aria-labelledby="t-recientes">
+          <h2 id="t-recientes">Rescates recientes</h2>
+          <div class="rejilla">
+            <article class="tarjeta">
+              <div class="tarjeta-foto">🐶</div>
+              <div class="tarjeta-cuerpo">
+                <h3>Canela</h3>
+                <p>Perra mestiza, 2 años. Lista para adopción.</p>
+                <span class="etiqueta etiqueta-exito">Urgencia baja</span>
+              </div>
+            </article>
+            <article class="tarjeta">
+              <div class="tarjeta-foto">🐱</div>
+              <div class="tarjeta-cuerpo">
+                <h3>Michi</h3>
+                <p>Gato de 8 meses. En proceso de adopción.</p>
+                <span class="etiqueta etiqueta-advertencia">Urgencia media</span>
+              </div>
+            </article>
+            <article class="tarjeta">
+              <div class="tarjeta-foto">🐰</div>
+              <div class="tarjeta-cuerpo">
+                <h3>Copito</h3>
+                <p>Conejo rescatado. Recibe cuidado veterinario.</p>
+                <span class="etiqueta etiqueta-error">Urgencia alta</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="lateral" aria-label="Avisos">
+          <h2>Avisos</h2>
+          <div class="alerta alerta-error">Caso urgente: Copito requiere atención veterinaria.</div>
+          <div class="alerta alerta-advertencia">Faltan 2 fotos para publicar fichas.</div>
+          <div class="alerta alerta-exito">Solicitud de adopción de Canela aprobada.</div>
+          <a class="btn btn-primario" href="reportar.html">Reportar un rescate</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">Huellitas · Actividad 6 · Juan Daniel Santos Ponce</div>
+  </footer>
+</body>
+</html>
